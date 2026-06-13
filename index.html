@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nossas Memórias ❤️</title>
+
+  <!-- Google Fonts - Dancing Script -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&display=swap" rel="stylesheet">
+
+  <!-- Estilos -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+  <header class="page-header">
+    <h1 class="title">Nossas Memórias ❤️</h1>
+    <div class="music-player">
+      <audio id="bgMusic" autoplay loop>
+        <source src="audio/WhatsApp Ptt 2026-06-13 at 12.27.16.ogg" type="audio/ogg">
+      </audio>
+    </div>
+  </header>
+
+  <main class="gallery" id="gallery">
+    <!-- Cards gerados via JavaScript -->
+  </main>
+
+  <div class="viewer-overlay" id="viewer" hidden>
+    <button class="viewer-close" aria-label="Fechar">&times;</button>
+    <div class="viewer-content">
+      <!-- Mídia em tela cheia renderizada dinamicamente -->
+    </div>
+  </div>
+
+  <button class="back-to-top" id="backToTop" aria-label="Voltar ao topo" hidden>↑</button>
+
+  <noscript>
+    <p>Este site requer JavaScript habilitado para exibir a galeria de fotos. Por favor, habilite o JavaScript no seu
+      navegador.</p>
+  </noscript>
+
+  <!-- Scripts -->
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+  <script>
+    // Inicia a música no primeiro toque/clique (política de autoplay dos navegadores)
+    (function () {
+      var audio = document.getElementById('bgMusic');
+      function startMusic() {
+        audio.play().catch(function () { });
+        document.removeEventListener('click', startMusic);
+        document.removeEventListener('touchstart', startMusic);
+      }
+      // Tenta autoplay direto
+      audio.play().catch(function () {
+        // Se bloqueado, espera a primeira interação
+        document.addEventListener('click', startMusic);
+        document.addEventListener('touchstart', startMusic);
+      });
+    })();
+  </script>
+</body>
+
+</html>
